@@ -84,7 +84,7 @@ public class RuntimeRequest {
   }
 
   public Object getBody() {
-    var contentType = headers.getOrDefault("content-type", "text/plain").toLowerCase();
+    String contentType = headers.getOrDefault("content-type", "text/plain").toLowerCase();
 
     if (contentType.startsWith("application/json")) {
       if (bodyBinary.length > 0) {
