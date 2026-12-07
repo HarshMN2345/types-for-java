@@ -33,6 +33,7 @@ repositories {
 
 dependencies {
     api 'com.google.code.gson:gson:2.15.0'
+    api 'io.javalin:javalin:4.6.8'
 }
 
 apply from: "${rootDir}/scripts/setup.gradle"
