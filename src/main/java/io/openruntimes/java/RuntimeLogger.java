@@ -63,8 +63,15 @@ public class RuntimeLogger {
         this.id = id;
       }
 
-      this.streamLogs = new FileWriter("/mnt/logs/" + this.id + "_logs.log", true);
-      this.streamErrors = new FileWriter("/mnt/logs/" + this.id + "_errors.log", true);
+      String logsDirectory = System.getenv("OPEN_RUNTIMES_LOGS_DIRECTORY");
+      if (logsDirectory == null) {
+        logsDirectory = "/mnt/logs";
+      }
+
+      if (!logsDirectory.isEmpty()) {
+        this.streamLogs = new FileWriter(logsDirectory + "/" + this.id + "_logs.log", true);
+        this.streamErrors = new FileWriter(logsDirectory + "/" + this.id + "_errors.log", true);
+      }
     }
   }
 
@@ -123,7 +130,9 @@ public class RuntimeLogger {
     }
 
     try {
-      stream.write(stringLog);
+      if (stream != null) {
+        stream.write(stringLog);
+      }
     } catch (IOException e) {
       // Silently fail to prevent 500 errors in runtime
       // Log write failures should not crash the runtime
@@ -137,8 +146,10 @@ public class RuntimeLogger {
 
     this.enabled = false;
 
-    this.streamLogs.close();
-    this.streamErrors.close();
+    if (this.streamLogs != null) {
+      this.streamLogs.close();
+      this.streamErrors.close();
+    }
   }
 
   public void overrideNativeLogs() {
