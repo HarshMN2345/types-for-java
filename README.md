@@ -6,11 +6,13 @@ Types for Java [Open Runtime](https://github.com/open-runtimes/open-runtimes/)
 
 The runtime supplies these classes, along with Javalin and Gson, at run time. Add this package as a compile-time-only dependency so your function does not bundle a second copy of them.
 
+Replace `VERSION` with the release you target.
+
 Gradle:
 
 ```groovy
 dependencies {
-    compileOnly 'io.openruntimes:types-for-java:<version>'
+    compileOnly 'io.openruntimes:types-for-java:VERSION'
 }
 ```
 
@@ -20,7 +22,7 @@ Maven:
 <dependency>
     <groupId>io.openruntimes</groupId>
     <artifactId>types-for-java</artifactId>
-    <version>&lt;version&gt;</version>
+    <version>VERSION</version>
     <scope>provided</scope>
 </dependency>
 ```
